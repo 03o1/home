@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pro Marketplace</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+
+body{
+margin:0;
+background:#0b1220;
+color:white;
+}
+
+/* NAV */
+nav{
+background:#111827;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav h2{margin:0;color:#22c55e}
+
+/* CENTER LOGIN */
+.center{
+display:flex;
+justify-content:center;
+align-items:center;
+height:90vh;
+}
+
+/* LOGIN CARD */
+.card{
+background:#1f2937;
+padding:25px;
+border-radius:12px;
+width:320px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:8px;
+background:#22c55e;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+/* MARKET */
+.market{
+padding:20px;
+display:none;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.product{
+background:#111827;
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+border:1px solid #1f2937;
+}
+
+.product:hover{
+transform:scale(1.03);
+border-color:#22c55e;
+}
+
+.badge{
+background:#22c55e;
+padding:3px 8px;
+font-size:12px;
+border-radius:5px;
+display:inline-block;
+margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Marketplace Pro</h2>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<!-- LOGIN -->
+<div class="center" id="loginPage">
+
+<div class="card">
+<h3>Login / Signup</h3>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="signup()">Signup</button>
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+<!-- MARKET -->
+<div class="market" id="marketPage">
+
+<h2>🔥 Game Cards Marketplace</h2>
+
+<div class="grid" id="products"></div>
+
+<br>
+
+<div class="card" style="margin-top:20px">
+<h3>Sell Your Card</h3>
+
+<select id="type">
+<option>Roblox</option>
+<option>Overwatch</option>
+<option>League of Legends</option>
+<option>Shopon</option>
+</select>
+
+<input id="code" placeholder="Card Code">
+<input id="price" placeholder="Price">
+
+<button onclick="sell()">Submit Sell</button>
+</div>
+
+</div>
+
+<script>
+
+/* PRODUCTS */
+let products = [
+{name:"Roblox Gift Card", price:"1500", cat:"Game"},
+{name:"Overwatch Points", price:"1200", cat:"Game"},
+{name:"LoL Gift Card", price:"2000", cat:"Game"},
+{name:"Shopon Card", price:"1800", cat:"Shop"}
+];
+
+/* SIGNUP */
+function signup(){
+localStorage.setItem(user.value, pass.value);
+alert("Signup Done!");
+}
+
+/* LOGIN */
+function login(){
+
+if(localStorage.getItem(user.value)==pass.value){
+
+localStorage.setItem("currentUser", user.value);
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("marketPage").style.display="block";
+
+loadProducts();
+
+}else{
+alert("Invalid Login");
+}
+}
+
+/* LOAD PRODUCTS */
+function loadProducts(){
+
+let box = document.getElementById("products");
+box.innerHTML="";
+
+products.forEach(p=>{
+box.innerHTML+=`
+<div class="product">
+<span class="badge">${p.cat}</span>
+<h3>${p.name}</h3>
+<p>Price: <b>${p.price} PKR</b></p>
+</div>`;
+});
+
+}
+
+/* SELL */
+function sell(){
+alert("Sell request submitted (demo mode)");
+}
+
+/* LOGOUT */
+function logout(){
+location.reload();
+}
+
+</script>
+
+</body>
+</html>
